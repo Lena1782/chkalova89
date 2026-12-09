@@ -781,6 +781,22 @@ ul,dl,dd,dt{margin:0;padding:0}
   var fulfillment = 'delivery';
   var activePromo = null;
   var orderPlaced = false;
+  var CART_KEY = 'chkalova89.cart.v1';
+
+  function loadCart() {
+    try {
+      var raw = localStorage.getItem(CART_KEY);
+      if (!raw) return;
+      var parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object') return;
+      Object.keys(parsed).forEach(function (id) {
+        if (BY_ID[id] && parsed[id] > 0) cart[id] = parsed[id];
+      });
+    } catch (e) { /* ignore */ }
+  }
+  function persistCart() {
+    try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) { /* ignore */ }
+  }
 
   function money(n) { return new Intl.NumberFormat('ru-RU').format(n) + ' ₽'; }
 
@@ -830,6 +846,7 @@ ul,dl,dd,dt{margin:0;padding:0}
     if (!BY_ID[id]) return;
     if (orderPlaced) resetOrderState();
     cart[id] = (cart[id] || 0) + 1;
+    persistCart();
     syncCart();
     pulseCart();
     toast(BY_ID[id].name + ' — в корзине');
@@ -838,6 +855,7 @@ ul,dl,dd,dt{margin:0;padding:0}
   function setQty(id, qty) {
     if (qty <= 0) delete cart[id];
     else cart[id] = qty;
+    persistCart();
     syncCart();
   }
 
@@ -1055,6 +1073,7 @@ ul,dl,dd,dt{margin:0;padding:0}
     cartSuccessEl.hidden = false;
 
     Object.keys(cart).forEach(function (k) { delete cart[k]; });
+    persistCart();
     activePromo = null;
     promoInput.value = '';
     promoHint.textContent = 'Промокоды: BIRTHDAY10 (−10%), FIRSTCUP (−15%).';
@@ -1104,6 +1123,7 @@ ul,dl,dd,dt{margin:0;padding:0}
   });
 
   /* ================= СТАРТ ================= */
+  loadCart();
   renderDrinks('all');
   renderDesserts();
   syncCart();

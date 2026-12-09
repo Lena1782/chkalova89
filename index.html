@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Чкалова 89 — кофейня в Барнауле | Кофе и десерты с доставкой</title>
+<meta name="description" content="Кофейня «Чкалова 89» в Барнауле: американо, латте, капучино, раф, чизкейки и десерты. Заказ онлайн с доставкой по городу и самовывозом.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b090a; --coal:#131011; --line:rgba(246,241,236,.12);
+  --line-strong:rgba(246,241,236,.24); --cream:#f6f1ec; --muted:rgba(246,241,236,.62);
+  --wine:#7d1f2e; --wine-2:#9c2b3d; --accent:#c07d8c;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family:'Jost',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  font-weight:300; font-size:16px; line-height:1.65; color:var(--cream);
+  background-color:var(--ink);
+  background-image:
+    radial-gradient(1100px 620px at 88% -10%, rgba(125,31,46,.40), transparent 62%),
+    radial-gradient(900px 520px at -10% 65%, rgba(125,31,46,.15), transparent 65%);
+  background-repeat:no-repeat; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+body.is-locked{overflow:hidden}
+[hidden]{display:none !important}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.06;margin:0}
+p{margin:0}
+ul,dl,dd,dt{margin:0;padding:0}
+.container{width:100%;max-width:1180px;margin:0 auto;padding:0 24px}
+.section{padding:clamp(64px,9vw,118px) 0;scroll-margin-top:84px}
+.section--alt{background:rgba(255,255,255,.022);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.eyebrow{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:18px}
+.lead{color:var(--muted);margin-top:18px}
+.section__head{max-width:660px;margin-bottom:clamp(30px,5vw,54px)}
+.section__head h2{font-size:clamp(2.1rem,4.4vw,3.4rem)}
+.section__lead{margin-top:18px;color:var(--muted);font-size:1.02rem;max-width:58ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:.95rem 1.9rem;
+  border:1px solid transparent;border-radius:2px;font-size:.78rem;letter-spacing:.16em;
+  text-transform:uppercase;font-weight:500;transition:.25s ease;cursor:pointer}
+.btn--primary{background:var(--wine);border-color:var(--wine);color:#fff}
+.btn--primary:hover{background:var(--wine-2);border-color:var(--wine-2);transform:translateY(-1px)}
+.btn--ghost{background:transparent;border-color:var(--line-strong);color:var(--cream)}
+.btn--ghost:hover{border-color:var(--cream);background:rgba(246,241,236,.06)}
+.btn--full{width:100%}
+.header{position:sticky;top:0;z-index:50;background:rgba(11,9,10,.84);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.header__inner{display:flex;align-items:center;gap:22px;height:76px}
+.logo{display:flex;flex-direction:column;line-height:1;margin-right:auto}
+.logo__name{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-style:italic;letter-spacing:.02em}
+.logo__name i{color:var(--accent)}
+.logo__sub{font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.nav{display:flex;gap:30px}
+.nav a{position:relative;padding:6px 0;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(246,241,236,.78);transition:color .2s}
+.nav a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--accent);transition:width .3s}
+.nav a:hover{color:var(--cream)}
+.nav a:hover::after{width:100%}
+.cart-btn{display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border:1px solid var(--line-strong);
+  border-radius:2px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;transition:.25s}
+.cart-btn:hover{border-color:var(--accent);background:rgba(125,31,46,.18)}
+.cart-btn__count{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
+  padding:0 6px;border-radius:999px;background:rgba(246,241,236,.14);color:var(--cream);
+  font-size:.72rem;letter-spacing:0;transition:.3s}
+.cart-btn.has-items .cart-btn__count{background:var(--wine);color:#fff}
+.cart-btn.is-pulse{animation:pulse .5s ease}
+@keyframes pulse{0%,100%{transform:scale(1)}45%{transform:scale(1.07)}}
+.nav-toggle{display:none;width:44px;height:44px;border:1px solid var(--line-strong);border-radius:2px;
+  flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.nav-toggle span{display:block;width:18px;height:1px;background:var(--cream);transition:.3s}
+.hero{position:relative;overflow:hidden;padding:clamp(64px,10vw,124px) 0 clamp(56px,8vw,96px)}
+.hero__inner{position:relative;z-index:2;max-width:840px}
+.hero__title{font-size:clamp(2.6rem,7vw,5.2rem);line-height:.98;margin-bottom:26px}
+.hero__title em{font-style:italic;color:var(--accent)}
+.hero__text{max-width:54ch;color:var(--muted);font-size:1.05rem;margin-bottom:36px}
+.hero__actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:54px}
+.hero__facts{display:flex;flex-wrap:wrap;gap:clamp(24px,5vw,64px);list-style:none}
+.hero__facts li{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.hero__facts span{display:block;font-family:'Cormorant Garamond',serif;font-size:1.65rem;
+  letter-spacing:.02em;text-transform:none;color:var(--cream);margin-bottom:4px}
+.hero__deco{position:absolute;top:50%;right:-190px;transform:translateY(-50%);width:620px;height:620px;
+  border-radius:50%;border:1px solid rgba(246,241,236,.07);pointer-events:none;z-index:1}
+.hero__deco::before{content:'';position:absolute;inset:80px;border-radius:50%;border:1px solid rgba(246,241,236,.06)}
+.hero__deco::after{content:'';position:absolute;inset:160px;border-radius:50%;
+  background:radial-gradient(circle at 50% 40%,rgba(125,31,46,.55),rgba(125,31,46,0) 70%)}
+.about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,6vw,76px);align-items:center}
+.about__media{position:relative;aspect-ratio:4/5;border:1px solid var(--line);border-radius:2px;
+  background:linear-gradient(160deg,rgba(125,31,46,.55),rgba(19,16,17,.92) 62%),var(--coal);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;overflow:hidden}
+.about__num{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(6rem,15vw,10rem);line-height:1;color:rgba(246,241,236,.94)}
+.about__script{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.82rem;letter-spacing:.44em;text-transform:uppercase;color:var(--accent)}
+.about__badge{position:absolute;left:22px;bottom:20px;font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.about h2{font-size:clamp(2rem,4vw,3rem)}
+.about__list{list-style:none;margin-top:30px;display:grid}
+.about__list li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:.94rem}
+.about__list li span:last-child{color:var(--muted);text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+.chip{padding:9px 18px;border:1px solid var(--line);border-radius:999px;font-size:.72rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--muted);transition:.25s}
+.chip:hover{border-color:var(--line-strong);color:var(--cream)}
+.chip.is-active{background:var(--wine);border-color:var(--wine);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:2px;
+  background:rgba(255,255,255,.015);transition:border-color .3s,background .3s,transform .3s,box-shadow .3s;overflow:hidden}
+.card:hover{border-color:rgba(192,125,140,.45);background:rgba(125,31,46,.09);
+  transform:translateY(-3px);box-shadow:0 18px 40px -22px rgba(0,0,0,.9)}
+.card__media{position:relative;aspect-ratio:4/3;overflow:hidden;border-bottom:1px solid var(--line);background:#110b0d}
+.card__media svg{width:100%;height:100%;display:block;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.card:hover .card__media svg{transform:scale(1.06)}
+.card__content{display:flex;flex-direction:column;gap:10px;padding:20px 22px 18px;flex:1}
+.card__row{display:flex;align-items:baseline;gap:10px}
+.card__name{font-family:'Cormorant Garamond',serif;font-size:1.38rem;font-weight:600;white-space:nowrap}
+.card__dots{flex:1;border-bottom:1px dotted rgba(246,241,236,.28);transform:translateY(-4px)}
+.card__price{font-family:'Cormorant Garamond',serif;font-size:1.22rem;font-weight:600;color:var(--accent);white-space:nowrap}
+.card__desc{color:var(--muted);font-size:.89rem;line-height:1.5;margin-bottom:8px}
+.card__add{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  width:100%;padding:11px 16px;border:1px solid var(--line-strong);border-radius:2px;
+  font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;transition:.25s}
+.card__add:hover{background:var(--wine);border-color:var(--wine);color:#fff}
+.menu-note{margin-top:28px;padding-left:16px;border-left:1px solid var(--wine-2);font-size:.86rem;color:var(--muted)}
+.menu-note strong{color:var(--cream);font-weight:500}
+.promo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.promo-card{position:relative;padding:32px 26px;border:1px solid var(--line);border-radius:2px;
+  background:linear-gradient(155deg,rgba(125,31,46,.24),rgba(19,16,17,.45));transition:.3s}
+.promo-card:hover{border-color:rgba(192,125,140,.5)}
+.promo-card__tag{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:2rem;color:var(--accent);margin-bottom:12px}
+.promo-card h3{font-size:1.32rem;margin-bottom:10px}
+.promo-card p{font-size:.89rem;color:var(--muted)}
+.promo-card__code{display:inline-block;margin-top:16px;padding:6px 12px;border:1px dashed rgba(246,241,236,.3);
+  font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cream)}
+.promo-hint-line{margin-top:22px;font-size:.86rem;color:var(--muted)}
+.promo-hint-line strong{color:var(--accent);font-weight:500}
+.contacts{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px)}
+.contacts h2{font-size:clamp(2rem,4vw,3rem)}
+.contacts__list{list-style:none;margin-top:26px;display:grid;gap:18px}
+.contacts__list li{display:grid;grid-template-columns:110px 1fr;gap:16px;font-size:.96rem}
+.contacts__list span{font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+.contacts__list small{display:block;color:var(--muted);font-size:.82rem;margin-top:2px}
+.contacts__list a{border-bottom:1px solid rgba(192,125,140,.4);transition:.2s}
+.contacts__list a:hover{color:var(--accent);border-color:var(--accent)}
+.map-card{position:relative;display:flex;align-items:flex-end;min-height:330px;padding:26px;
+  border:1px solid var(--line);border-radius:2px;overflow:hidden;transition:.3s;
+  background:
+    linear-gradient(rgba(246,241,236,.05) 1px,transparent 1px) 0 0/100% 46px,
+    linear-gradient(90deg,rgba(246,241,236,.05) 1px,transparent 1px) 0 0/46px 100%,
+    linear-gradient(160deg,rgba(125,31,46,.4),rgba(11,9,10,.96))}
+.map-card:hover{border-color:rgba(192,125,140,.5)}
+.map-card__pin{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:10px}
+.pin{width:14px;height:14px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 0 8px rgba(192,125,140,.18),0 0 0 18px rgba(192,125,140,.08)}
+.pin-label{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--cream);
+  background:rgba(11,9,10,.75);border:1px solid var(--line);padding:6px 10px}
+.map-card__link{position:relative;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.footer{border-top:1px solid var(--line);background:rgba(0,0,0,.35);padding:38px 0}
+.footer__inner{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--muted)}
+.footer__nav{display:flex;gap:22px}
+.footer__nav a{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;transition:.2s}
+.footer__nav a:hover{color:var(--accent)}
+.overlay{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.62);backdrop-filter:blur(2px);
+  opacity:0;visibility:hidden;transition:.3s}
+.overlay.is-open{opacity:1;visibility:visible}
+.cart{position:fixed;top:0;right:0;z-index:60;display:flex;flex-direction:column;width:min(440px,100%);
+  height:100%;background:#120e10;border-left:1px solid var(--line);box-shadow:-30px 0 70px rgba(0,0,0,.55);
+  transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.cart.is-open{transform:none}
+.cart__head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.cart__title{font-size:1.55rem;font-style:italic}
+.icon-btn{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);border-radius:2px;color:var(--muted);transition:.2s}
+.icon-btn:hover{color:var(--cream);border-color:var(--line-strong)}
+.cart__body{flex:1;overflow-y:auto;padding:20px 22px 34px;display:flex;flex-direction:column;gap:18px}
+.cart__empty{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;padding:52px 10px;color:var(--muted);font-size:.94rem}
+.cart__empty svg{color:var(--accent);opacity:.85}
+.ci{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ci__thumb{width:56px;height:42px;flex:0 0 auto;border-radius:2px;overflow:hidden;border:1px solid var(--line)}
+.ci__thumb svg{width:100%;height:100%;display:block}
+.ci__info{min-width:0}
+.ci__name{font-family:'Cormorant Garamond',serif;font-size:1.12rem;line-height:1.2}
+.ci__meta{font-size:.8rem;color:var(--muted);margin-top:3px}
+.ci__meta strong{color:var(--cream);font-weight:500}
+.ci__qty{display:flex;align-items:center;margin-left:auto;border:1px solid var(--line);border-radius:2px}
+.ci__qty button{width:30px;height:30px;display:grid;place-items:center;font-size:1rem;color:var(--muted);transition:.2s}
+.ci__qty button:hover{color:var(--cream);background:rgba(246,241,236,.06)}
+.ci__qty span{min-width:26px;text-align:center;font-size:.9rem}
+.ci__remove{width:28px;height:28px;color:rgba(246,241,236,.35);font-size:.85rem;transition:.2s}
+.ci__remove:hover{color:var(--accent)}
+.cart__form{display:flex;flex-direction:column;gap:14px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.field input,.field textarea,.promo-row input{width:100%;padding:12px 14px;background:rgba(255,255,255,.04);
+  border:1px solid var(--line);border-radius:2px;color:var(--cream);font:inherit;font-size:.92rem;transition:.2s}
+.field textarea{resize:vertical;min-height:64px}
+.field input::placeholder,.field textarea::placeholder,.promo-row input::placeholder{color:rgba(246,241,236,.3)}
+.field input:focus,.field textarea:focus,.promo-row input:focus{outline:none;border-color:var(--accent);background:rgba(255,255,255,.06)}
+.field input.is-invalid{border-color:#c0505f}
+.field__error{font-size:.75rem;color:#e0838f;line-height:1.3}
+.segmented{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border:1px solid var(--line);border-radius:2px;background:rgba(255,255,255,.03)}
+.segmented__btn{padding:10px;border-radius:2px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);transition:.25s}
+.segmented__btn.is-active{background:var(--wine);color:#fff}
+.promo-row{display:flex;gap:8px}
+.promo-row button{padding:0 18px;border:1px solid var(--line-strong);border-radius:2px;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;transition:.2s}
+.promo-row button:hover{border-color:var(--accent);color:var(--accent)}
+.promo-hint{font-size:.76rem;color:var(--muted);line-height:1.4}
+.promo-hint.is-ok{color:#93c2a0}
+.promo-hint.is-err{color:#e0838f}
+.summary{display:grid;gap:10px;margin-top:6px;padding-top:16px;border-top:1px solid var(--line)}
+.summary > div{display:flex;justify-content:space-between;gap:16px;font-size:.9rem;color:var(--muted)}
+.summary dd{color:var(--cream)}
+.summary__total{padding-top:12px;border-top:1px solid var(--line);align-items:baseline}
+.summary__total dt{font-family:'Cormorant Garamond',serif;font-size:1.32rem;color:var(--cream)}
+.summary__total dd{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--accent)}
+.cart__disclaimer{font-size:.72rem;line-height:1.45;color:rgba(246,241,236,.4)}
+.cart__success{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:32px 6px}
+.cart__success h3{font-size:1.85rem}
+.cart__success p{font-size:.94rem;color:var(--muted)}
+.cart__success strong{color:var(--cream);font-weight:500}
+.success-mark{width:56px;height:56px;border-radius:50%;border:1px solid var(--accent);display:grid;place-items:center;color:var(--accent);font-size:1.25rem;margin-bottom:4px}
+.toast{position:fixed;left:50%;bottom:26px;z-index:80;transform:translate(-50%,18px);
+  padding:.8rem 1.4rem;border:1px solid rgba(246,241,236,.16);border-radius:3px;
+  background:#241a1e;color:var(--cream);font-size:.88rem;opacity:0;pointer-events:none;transition:.3s}
+.toast.is-visible{opacity:1;transform:translate(-50%,0)}
+@media (max-width:900px){
+  .nav{position:absolute;top:76px;left:0;right:0;display:none;flex-direction:column;gap:0;
+    padding:8px 24px 20px;background:rgba(14,11,12,.98);border-bottom:1px solid var(--line)}
+  .nav.is-open{display:flex}
+  .nav a{padding:14px 0;border-bottom:1px solid rgba(246,241,236,.07)}
+  .nav-toggle{display:flex}
+  .hero__deco{display:none}
+  .about,.contacts{grid-template-columns:1fr}
+  .about__media{aspect-ratio:16/10;order:-1}
+}
+@media (max-width:600px){
+  .header__inner{height:68px;gap:14px}
+  .logo__name{font-size:1.3rem}
+  .cart-btn__label{display:none}
+  .cart-btn{padding:10px 12px}
+  .hero__facts{gap:22px}
+  .contacts__list li{grid-template-columns:1fr;gap:4px}
+  .footer__inner{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container header__inner">
+    <a class="logo" href="#home" aria-label="Чкалова 89 — на главную">
+      <span class="logo__name">Чкалова <i>89</i></span>
+      <span class="logo__sub">кофейня · Барнаул</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Основная навигация">
+      <a href="#about">О кофейне</a>
+      <a href="#drinks">Напитки</a>
+      <a href="#desserts">Десерты</a>
+      <a href="#promo">Акции</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <button class="cart-btn" id="cartBtn" type="button" aria-label="Открыть корзину">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <path d="M6 7h12l-1.2 12.2a1 1 0 0 1-1 .8H8.2a1 1 0 0 1-1-.8L6 7Z"/>
+        <path d="M9 7a3 3 0 0 1 6 0"/>
+      </svg>
+      <span class="cart-btn__label">Корзина</span>
+      <span class="cart-btn__count" id="cartCount">0</span>
+    </button>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Открыть меню" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero__deco" aria-hidden="true"></div>
+  <div class="container hero__inner">
+    <p class="eyebrow">Барнаул · ул. Чкалова, 89</p>
+    <h1 class="hero__title">Кофе, ради которого<br><em>стоит замедлиться</em></h1>
+    <p class="hero__text">Обжариваем зерно малыми партиями, печём десерты каждое утро и варим так, как любим сами. Закажите онлайн — привезём по Барнаулу за 30 минут или соберём заказ к вашему приходу.</p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="#drinks">Выбрать кофе</a>
+      <a class="btn btn--ghost" href="#promo">Смотреть акции</a>
+    </div>
+    <ul class="hero__facts">
+      <li><span>7:30–21:00</span>ежедневно</li>
+      <li><span>30 мин</span>доставка</li>
+      <li><span>100%</span>арабика</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container about">
+    <div class="about__media">
+      <span class="about__num" aria-hidden="true">89</span>
+      <span class="about__script" aria-hidden="true">Chkalova</span>
+      <span class="about__badge">с 2019 года</span>
+    </div>
+    <div>
+      <p class="eyebrow">О кофейне</p>
+      <h2>Маленькая кофейня<br>с большим характером</h2>
+      <p class="lead">«Чкалова 89» — это восемь столов, две кофемашины и люди, которые любят своё дело. Мы работаем в центре Барнаула с 2019 года: варим классику без компромиссов и экспериментируем с авторскими напитками.</p>
+      <p class="lead">Зерно привозим из Эфиопии и Колумбии и обжариваем небольшими партиями каждую неделю. Десерты готовим на собственной кухне — никаких заморозок и полуфабрикатов.</p>
+      <ul class="about__list">
+        <li><span>Обжарка</span><span>своя, каждую неделю</span></li>
+        <li><span>Молоко</span><span>фермерское, альтернативное +50 ₽</span></li>
+        <li><span>Десерты</span><span>печём каждое утро</span></li>
+        <li><span>Доставка</span><span>по Барнаулу, от 150 ₽</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="drinks">
+  <div class="container">
+    <div class="section__head">
+      <p class="eyebrow">Меню · напитки</p>
+      <h2>Напитки</h2>
+      <p class="section__lead">Классика и авторские позиции на зерне собственной обжарки. Любой напиток можно сделать на альтернативном молоке.</p>
+    </div>
+    <div class="chips" id="drinkChips">
+      <button class="chip is-active" type="button" data-filter="all">Все</button>
+      <button class="chip" type="button" data-filter="coffee">Кофе</button>
+      <button class="chip" type="button" data-filter="other">Не кофе</button>
+      <button class="chip" type="button" data-filter="cold">Холодные</button>
+    </div>
+    <div class="grid" id="drinksGrid"></div>
+    <p class="menu-note">Добавки к любому напитку: сироп — <strong>30 ₽</strong>, альтернативное молоко — <strong>50 ₽</strong>, двойной шот — <strong>60 ₽</strong>.</p>
+  </div>
+</section>
+
+<section class="section" id="desserts">
+  <div class="container">
+    <div class="section__head">
+      <p class="eyebrow">Меню · десерты</p>
+      <h2>Десерты</h2>
+      <p class="section__lead">Чизкейки, выпечка и классика — всё готовим на своей кухне каждое утро.</p>
+    </div>
+    <div class="grid" id="dessertsGrid"></div>
+  </div>
+</section>
+
+<section class="section section--alt" id="promo">
+  <div class="container">
+    <div class="section__head">
+      <p class="eyebrow">Акции</p>
+      <h2>Приятные поводы зайти</h2>
+      <p class="section__lead">Акции действуют в кофейне и при онлайн-заказе. Промокод введите в корзине перед оформлением.</p>
+    </div>
+    <div class="promo-grid">
+      <article class="promo-card">
+        <span class="promo-card__tag">1 + 1</span>
+        <h3>Второй напиток в подарок</h3>
+        <p>Каждый вторник с 12:00 до 18:00: закажите любой напиток — второй (равный или дешевле) за наш счёт.</p>
+      </article>
+      <article class="promo-card">
+        <span class="promo-card__tag">−10%</span>
+        <h3>День рождения</h3>
+        <p>Скидка 10% за 3 дня до и 3 дня после праздника. Скажите бариста или введите промокод при онлайн-заказе.</p>
+        <span class="promo-card__code">BIRTHDAY10</span>
+      </article>
+      <article class="promo-card">
+        <span class="promo-card__tag">250 ₽</span>
+        <h3>Утренний сет</h3>
+        <p>До 11:00 — американо или капучино плюс круассан с миндалём по специальной цене.</p>
+      </article>
+      <article class="promo-card">
+        <span class="promo-card__tag">0 ₽</span>
+        <h3>Бесплатная доставка</h3>
+        <p>При заказе от 1000 ₽ привезём по Барнаулу бесплатно. В остальных случаях доставка — 150 ₽.</p>
+      </article>
+    </div>
+    <p class="promo-hint-line">Ещё один промокод: <strong>FIRSTCUP</strong> — скидка 15% на первый онлайн-заказ.</p>
+  </div>
+</section>
+
+<section class="section" id="contacts">
+  <div class="container contacts">
+    <div>
+      <p class="eyebrow">Контакты</p>
+      <h2>Заходите на кофе</h2>
+      <ul class="contacts__list">
+        <li><span>Адрес</span><div>г. Барнаул, ул. Чкалова, 89<small>1 минута от Демидовской площади</small></div></li>
+        <li><span>Часы</span><div>ежедневно, 7:30 — 21:00</div></li>
+        <li><span>Телефон</span><div><a href="tel:+73852555089">+7 (3852) 55-50-89</a></div></li>
+        <li><span>Почта</span><div><a href="mailto:hi@chkalova89.ru">hi@chkalova89.ru</a></div></li>
+        <li><span>Доставка</span><div>по Барнаулу, 30–45 минут<small>бесплатно при заказе от 1000 ₽</small></div></li>
+      </ul>
+    </div>
+    <a class="map-card" href="https://yandex.ru/maps/?text=%D0%91%D0%B0%D1%80%D0%BD%D0%B0%D1%83%D0%BB%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%A7%D0%BA%D0%B0%D0%BB%D0%BE%D0%B2%D0%B0%2C%2089" target="_blank" rel="noopener">
+      <span class="map-card__pin">
+        <span class="pin" aria-hidden="true"></span>
+        <span class="pin-label">Чкалова, 89</span>
+      </span>
+      <span class="map-card__link">Открыть в Яндекс Картах →</span>
+    </a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <span>© 2026 Кофейня «Чкалова 89», Барнаул</span>
+    <nav class="footer__nav" aria-label="Навигация в подвале">
+      <a href="#drinks">Напитки</a>
+      <a href="#desserts">Десерты</a>
+      <a href="#promo">Акции</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <span>Есть вопросы? <a href="tel:+73852555089">+7 (3852) 55-50-89</a></span>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="cart" id="cartDrawer" aria-hidden="true" aria-label="Корзина">
+  <div class="cart__head">
+    <h2 class="cart__title">Корзина</h2>
+    <button class="icon-btn" id="cartClose" type="button" aria-label="Закрыть корзину">✕</button>
+  </div>
+  <div class="cart__body">
+    <div class="cart__empty" id="cartEmpty">
+      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+        <path d="M4 9h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9Z"/>
+        <path d="M17 10h2.5a2.5 2.5 0 0 1 0 5H17"/>
+        <path d="M7 6.5c0-1 1-1.5 1-2.5M11 6.5c0-1 1-1.5 1-2.5"/>
+      </svg>
+      <p>Пока пусто. Добавьте напиток или десерт — и мы всё приготовим.</p>
+      <button class="btn btn--ghost" type="button" id="goMenu">Перейти в меню</button>
+    </div>
+    <div class="cart__items" id="cartItems" hidden></div>
+    <form class="cart__form" id="orderForm" novalidate hidden>
+      <div class="segmented" id="fulfillment">
+        <button class="segmented__btn is-active" type="button" data-fulfillment="delivery">Доставка</button>
+        <button class="segmented__btn" type="button" data-fulfillment="pickup">Самовывоз</button>
+      </div>
+      <div class="field">
+        <label for="fName">Имя</label>
+        <input id="fName" name="name" type="text" placeholder="Как к вам обращаться" autocomplete="name">
+        <span class="field__error" data-error="name"></span>
+      </div>
+      <div class="field">
+        <label for="fPhone">Телефон</label>
+        <input id="fPhone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel">
+        <span class="field__error" data-error="phone"></span>
+      </div>
+      <div class="field" id="addressField">
+        <label for="fAddress">Адрес доставки</label>
+        <input id="fAddress" name="address" type="text" placeholder="Улица, дом, квартира" autocomplete="street-address">
+        <span class="field__error" data-error="address"></span>
+      </div>
+      <div class="field">
+        <label for="fComment">Комментарий</label>
+        <textarea id="fComment" name="comment" rows="2" placeholder="Например: без сахара, позвонить за 10 минут"></textarea>
+      </div>
+      <div class="promo-row">
+        <input id="promoInput" type="text" placeholder="Промокод" autocomplete="off">
+        <button type="button" id="promoApply">ОК</button>
+      </div>
+      <p class="promo-hint" id="promoHint">Промокоды: BIRTHDAY10 (−10%), FIRSTCUP (−15%).</p>
+      <dl class="summary">
+        <div><dt>Товары</dt><dd id="sumItems">0 ₽</dd></div>
+        <div><dt>Доставка</dt><dd id="sumDelivery">—</dd></div>
+        <div id="discountRow" hidden><dt>Скидка</dt><dd id="sumDiscount">0 ₽</dd></div>
+        <div class="summary__total"><dt>Итого</dt><dd id="sumTotal">0 ₽</dd></div>
+      </dl>
+      <button class="btn btn--primary btn--full" type="submit">Оформить заказ</button>
+      <p class="cart__disclaimer">Оплата при получении: карта, наличные или QR. Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+    </form>
+    <div class="cart__success" id="cartSuccess" hidden></div>
+  </div>
+</aside>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ================= ДАННЫЕ МЕНЮ ================= */
+  var DRINKS = [
+    { id: 'espresso',  name: 'Эспрессо',            price: 110, cat: 'coffee', desc: 'Двойной шот, 40 мл. Плотный, с нотой тёмного шоколада.' },
+    { id: 'americano', name: 'Американо',           price: 130, cat: 'coffee', desc: 'Эспрессо и горячая вода, 250 мл.' },
+    { id: 'cappuccino',name: 'Капучино',            price: 170, cat: 'coffee', desc: 'Бархатная молочная пенка, 300 мл.' },
+    { id: 'latte',     name: 'Латте',               price: 180, cat: 'coffee', desc: 'Мягкий вкус, много молока, 350 мл.' },
+    { id: 'flatwhite', name: 'Флэт уайт',           price: 190, cat: 'coffee', desc: 'Двойной эспрессо и микропенка, 200 мл.' },
+    { id: 'raf',       name: 'Раф',                 price: 200, cat: 'coffee', desc: 'Сливки, ваниль и сахар — нежный и сливочный, 300 мл.' },
+    { id: 'mocha',     name: 'Мокка',               price: 210, cat: 'coffee', desc: 'Эспрессо, бельгийский шоколад и молоко, 350 мл.' },
+    { id: 'cocoa',     name: 'Какао',               price: 180, cat: 'other',  desc: 'Бельгийский шоколад и молоко, 300 мл.' },
+    { id: 'matcha',    name: 'Матча латте',         price: 230, cat: 'other',  desc: 'Церемониальная матча и молоко, 350 мл.' },
+    { id: 'tea',       name: 'Чай листовой',        price: 150, cat: 'other',  desc: 'Ассам, сенча или чабрец — на выбор, 400 мл.' },
+    { id: 'lemonade',  name: 'Лимонад «Барнаул»',   price: 190, cat: 'cold',   desc: 'Лимон, мята и домашний сироп, 400 мл.' },
+    { id: 'icecoffee', name: 'Айс латте',           price: 200, cat: 'cold',   desc: 'Холодный эспрессо, молоко и лёд, 350 мл.' }
+  ];
+
+  var DESSERTS = [
+    { id: 'cheesecake', name: 'Чизкейк классический', price: 250, desc: 'Сливочный, на песочной основе.' },
+    { id: 'ny',         name: 'Чизкейк Нью-Йорк',     price: 280, desc: 'Плотный, с ванилью и карамельной корочкой.' },
+    { id: 'tiramisu',   name: 'Тирамису',             price: 290, desc: 'Савоярди, маскарпоне и эспрессо.' },
+    { id: 'brownie',    name: 'Брауни',               price: 220, desc: 'Тёмный шоколад, влажная середина.' },
+    { id: 'croissant',  name: 'Круассан с миндалём',  price: 170, desc: 'Слоёный, с миндальным кремом.' },
+    { id: 'medovik',    name: 'Медовик',              price: 240, desc: 'Восемь тонких коржей и сметанный крем.' },
+    { id: 'eclair',     name: 'Эклер с ванилью',      price: 180, desc: 'Заварное тесто и крем на ванили.' },
+    { id: 'tart',       name: 'Лимонный тарт',        price: 260, desc: 'Песочная основа, лимонный курд, меренга.' }
+  ];
+
+  var ALL = DRINKS.concat(DESSERTS);
+  var BY_ID = {};
+  ALL.forEach(function (p) { BY_ID[p.id] = p; });
+
+  var DELIVERY_FEE = 150;
+  var FREE_FROM = 1000;
+  var PROMOS = {
+    BIRTHDAY10: { rate: 0.10, label: 'скидка 10% ко дню рождения' },
+    FIRSTCUP:   { rate: 0.15, label: 'скидка 15% на первый заказ' }
+  };
+
+  /* ================= SVG-ИЛЛЮСТРАЦИИ ================= */
+  var ART = {};
+
+  (function buildArt() {
+    function frame(id, inner, glow, defs) {
+      return '<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+        + '<defs>'
+        + '<radialGradient id="bg-' + id + '" cx="50%" cy="28%" r="85%">'
+        + '<stop offset="0%" stop-color="' + (glow || '#5e2632') + '"/>'
+        + '<stop offset="55%" stop-color="#1a1013"/>'
+        + '<stop offset="100%" stop-color="#070506"/>'
+        + '</radialGradient>'
+        + '<radialGradient id="vg-' + id + '" cx="50%" cy="50%" r="75%">'
+        + '<stop offset="55%" stop-color="#000" stop-opacity="0"/>'
+        + '<stop offset="100%" stop-color="#000" stop-opacity=".55"/>'
+        + '</radialGradient>'
+        + (defs || '')
+        + '</defs>'
+        + '<rect width="400" height="300" fill="url(#bg-' + id + ')"/>'
+        + inner
+        + '<rect width="400" height="300" fill="url(#vg-' + id + ')" pointer-events="none"/>'
+        + '</svg>';
+    }
+
+    var STEAM = '<g stroke="#f6f1ec" stroke-width="2" fill="none" opacity=".15" stroke-linecap="round">'
+      + '<path d="M184 84 q-8 -18 4 -34 q10 -12 2 -26"/>'
+      + '<path d="M216 84 q-8 -18 4 -34 q10 -12 2 -26"/>'
+      + '</g>';
+
+    function cup(id, o) {
+      o = o || {};
+      return frame(id,
+        (o.noSteam ? '' : STEAM)
+        + '<ellipse cx="200" cy="240" rx="120" ry="26" fill="#0f090b"/>'
+        + '<ellipse cx="200" cy="236" rx="120" ry="24" fill="#251a1e"/>'
+        + '<ellipse cx="200" cy="232" rx="98" ry="18" fill="#8a7d73" opacity=".3"/>'
+        + '<path d="M130 158 Q132 228 200 230 Q268 228 270 158 Z" fill="url(#cup-' + id + ')"/>'
+        + '<path d="M270 168 q32 -4 32 22 q0 26 -34 22" stroke="#d8cdc3" stroke-width="8" fill="none" stroke-linecap="round"/>'
+        + '<ellipse cx="200" cy="160" rx="70" ry="14" fill="url(#cof-' + id + ')"/>'
+        + (o.top || ''),
+        o.glow,
+        '<linearGradient id="cup-' + id + '" x1="0" y1="0" x2="0" y2="1">'
+          + '<stop offset="0%" stop-color="#f6f1ec"/>'
+          + '<stop offset="100%" stop-color="#a89b91"/>'
+        + '</linearGradient>'
+        + '<radialGradient id="cof-' + id + '" cx="50%" cy="50%" r="60%">'
+          + '<stop offset="0%" stop-color="' + (o.c1 || '#3a1a0e') + '"/>'
+          + '<stop offset="100%" stop-color="' + (o.c2 || '#100604') + '"/>'
+        + '</radialGradient>'
+      );
+    }
+
+    function glass(id, o) {
+      o = o || {};
+      return frame(id,
+        (o.back || '')
+        + '<path d="M152 66 L144 254 Q144 266 200 266 Q256 266 256 254 L248 66 Z" fill="#f6f1ec" opacity=".05"/>'
+        + (o.liquid || '')
+        + '<path d="M152 66 L144 254 Q144 266 200 266 Q256 266 256 254 L248 66 Z" fill="none" stroke="rgba(246,241,236,.22)" stroke-width="2"/>'
+        + (o.ice || '')
+        + (o.garnish || ''),
+        o.glow
+      );
+    }
+
+    function plate(inner) {
+      return '<ellipse cx="200" cy="244" rx="140" ry="32" fill="#0e0809"/>'
+        + '<ellipse cx="200" cy="238" rx="140" ry="30" fill="#231a1e"/>'
+        + '<ellipse cx="200" cy="232" rx="118" ry="24" fill="#8a7d73" opacity=".2"/>'
+        + inner;
+    }
+
+    /* --- Напитки --- */
+    ART.espresso = cup('esp', {
+      c1: '#4a2214', c2: '#150805', glow: '#6a2a36',
+      top: '<ellipse cx="200" cy="170" rx="48" ry="9" fill="none" stroke="#c08a4a" stroke-width="2" opacity=".55"/>'
+         + '<ellipse cx="200" cy="170" rx="24" ry="4" fill="#6a3218" opacity=".5"/>'
+    });
+
+    ART.americano = cup('ame', { c1: '#3a1a0e', c2: '#0e0503', glow: '#5e2632' });
+
+    ART.cappuccino = cup('cap', {
+      c1: '#d8c0a0', c2: '#a87850', glow: '#6a2a36',
+      top: '<ellipse cx="200" cy="157" rx="58" ry="11" fill="#f0e2c8" opacity=".92"/>'
+         + '<ellipse cx="200" cy="155" rx="38" ry="7" fill="#e8d4b0"/>'
+         + '<g fill="#6a3a1e" opacity=".55">'
+         + '<circle cx="188" cy="153" r="1.6"/><circle cx="202" cy="151" r="1.8"/>'
+         + '<circle cx="214" cy="154" r="1.4"/><circle cx="194" cy="159" r="1.2"/>'
+         + '<circle cx="208" cy="159" r="1.3"/>'
+         + '</g>'
+    });
+
+    ART.latte = glass('lat', {
+      glow: '#5e2632',
+      back: '<path d="M234 60 L254 196" stroke="#c07d8c" stroke-width="6" stroke-linecap="round" opacity=".7"/>',
+      liquid: '<path d="M152 178 L146 254 Q146 264 200 264 Q254 264 254 254 L248 178 Z" fill="#3a1a0e"/>'
+            + '<path d="M152 118 L150 178 L250 178 L248 118 Z" fill="#e8d4b0"/>'
+            + '<path d="M152 66 L151 118 L249 118 L248 66 Z" fill="#f0e2c8"/>',
+      garnish: '<path d="M188 148 q0 -14 12 -14 q12 0 12 14 q0 8 -12 16 q-12 -8 -12 -16 Z" fill="#7d1f2e" opacity=".85"/>'
+    });
+
+    ART.flatwhite = cup('flw', {
+      c1: '#c9a87a', c2: '#6a4526', glow: '#5e2632',
+      top: '<ellipse cx="200" cy="157" rx="60" ry="11" fill="#e8d4b0"/>'
+         + '<path d="M200 148 q-16 4 -26 7 q14 1 26 4 q12 -3 26 -4 q-10 -3 -26 -7 Z" fill="#f6ecd6"/>'
+    });
+
+    ART.raf = cup('raf', {
+      c1: '#e8d4b0', c2: '#b88a5a', glow: '#6a2a36',
+      top: '<ellipse cx="200" cy="157" rx="58" ry="11" fill="#f4e8cc"/>'
+         + '<path d="M200 146 q-14 6 -20 11 q12 1 20 4 q8 -3 20 -4 q-6 -5 -20 -11 Z" fill="#faf2e2"/>'
+    });
+
+    ART.mocha = cup('moc', {
+      c1: '#4a2214', c2: '#150805', glow: '#5e2632',
+      top: '<path d="M168 157 q-4 -22 12 -30 q10 -6 20 -6 q10 0 20 6 q16 8 12 30 Z" fill="#f6ecd6"/>'
+         + '<path d="M186 130 q-4 -6 2 -10 M200 126 q-2 -6 4 -10 M214 130 q4 -6 -2 -10" stroke="#4a2214" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>'
+    });
+
+    ART.cocoa = cup('coc', {
+      c1: '#3a1a0e', c2: '#150805', glow: '#6a2a36',
+      top: '<rect x="176" y="150" width="16" height="12" rx="3" fill="#f6f1ec" opacity=".92"/>'
+         + '<rect x="198" y="148" width="16" height="12" rx="3" fill="#f0e2c8" opacity=".92"/>'
+         + '<rect x="220" y="151" width="14" height="10" rx="3" fill="#f6f1ec" opacity=".85"/>'
+    });
+
+    ART.matcha = glass('mat', {
+      glow: '#3a2a1a',
+      back: '<path d="M234 60 L254 196" stroke="#8aa86a" stroke-width="6" stroke-linecap="round" opacity=".7"/>',
+      liquid: '<path d="M152 198 L146 254 Q146 264 200 264 Q254 264 254 254 L248 198 Z" fill="#e8dcc0"/>'
+            + '<path d="M152 104 L151 198 L249 198 L248 104 Z" fill="#7a9a4a"/>'
+            + '<path d="M152 66 L151 104 L249 104 L248 66 Z" fill="#9ab86a"/>',
+      ice: '<rect x="168" y="118" width="22" height="22" rx="4" fill="#f6f1ec" opacity=".18" transform="rotate(-14 179 129)"/>'
+         + '<rect x="212" y="150" width="20" height="20" rx="4" fill="#f6f1ec" opacity=".16" transform="rotate(12 222 160)"/>'
+    });
+
+    ART.tea = glass('tea', {
+      glow: '#5a2a22',
+      liquid: '<path d="M152 158 L146 254 Q146 264 200 264 Q254 264 254 254 L248 158 Z" fill="#a85a2a" opacity=".9"/>'
+            + '<path d="M152 66 L151 158 L249 158 L248 66 Z" fill="#c07a3a" opacity=".3"/>',
+      garnish: '<circle cx="200" cy="140" r="20" fill="#e8b84a" opacity=".85"/>'
+             + '<circle cx="200" cy="140" r="15" fill="#f0d070"/>'
+    });
+
+    ART.lemonade = glass('lem', {
+      glow: '#6a3a2a',
+      back: '<path d="M234 60 L254 196" stroke="#f0d070" stroke-width="6" stroke-linecap="round" opacity=".8"/>',
+      liquid: '<path d="M152 92 L146 254 Q146 264 200 264 Q254 264 254 254 L248 92 Z" fill="#f0d070" opacity=".9"/>',
+      ice: '<rect x="164" y="110" width="24" height="24" rx="4" fill="#f6f1ec" opacity=".3" transform="rotate(-16 176 122)"/>'
+         + '<rect x="210" y="142" width="22" height="22" rx="4" fill="#f6f1ec" opacity=".28" transform="rotate(10 221 153)"/>',
+      garnish: '<circle cx="196" cy="124" r="17" fill="#f6e08a" opacity=".9"/>'
+             + '<path d="M222 92 q-8 6 -10 14 q8 -4 14 -10 Z" fill="#5a8a4a"/>'
+    });
+
+    ART.icecoffee = glass('ice', {
+      glow: '#5e2632',
+      back: '<path d="M234 60 L254 196" stroke="#c07d8c" stroke-width="6" stroke-linecap="round" opacity=".75"/>',
+      liquid: '<path d="M152 168 L146 254 Q146 264 200 264 Q254 264 254 254 L248 168 Z" fill="#f0e2c8"/>'
+            + '<path d="M152 118 L151 168 L249 168 L248 118 Z" fill="#8a5a3a"/>'
+            + '<path d="M152 66 L151 118 L249 118 L248 66 Z" fill="#f0e2c8"/>',
+      ice: '<rect x="166" y="130" width="24" height="24" rx="4" fill="#f6f1ec" opacity=".28" transform="rotate(-12 178 142)"/>'
+         + '<rect x="210" y="156" width="22" height="22" rx="4" fill="#f6f1ec" opacity=".25" transform="rotate(8 221 167)"/>'
+    });
+
+    /* --- Десерты --- */
+    ART.cheesecake = frame('che',
+      plate(
+        '<path d="M138 214 Q138 150 200 138 Q262 150 262 214 Z" fill="#f0e2c0"/>'
+        + '<ellipse cx="200" cy="142" rx="62" ry="14" fill="#faf0d8"/>'
+        + '<path d="M138 214 Q138 226 200 228 Q262 226 262 214" fill="#c9a87a"/>'
+        + '<circle cx="200" cy="138" r="8" fill="#b22234"/>'
+      ), '#6a2a36');
+
+    ART.ny = frame('nyc',
+      plate(
+        '<path d="M138 214 Q138 150 200 138 Q262 150 262 214 Z" fill="#f4e8c8"/>'
+        + '<ellipse cx="200" cy="142" rx="62" ry="14" fill="#faf2e0"/>'
+        + '<path d="M138 214 Q138 226 200 228 Q262 226 262 214" fill="#c9a87a"/>'
+        + '<path d="M172 150 q-6 30 -4 60 M200 146 q-2 32 0 66 M228 150 q6 30 4 60" stroke="#8a4a2a" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/>'
+      ), '#5e2632');
+
+    ART.tiramisu = frame('tir',
+      plate(
+        '<rect x="140" y="158" width="120" height="62" rx="4" fill="#e8d4b0"/>'
+        + '<rect x="140" y="148" width="120" height="14" rx="4" fill="#5a3a22"/>'
+        + '<rect x="140" y="174" width="120" height="8" fill="#c9a87a" opacity=".75"/>'
+        + '<rect x="140" y="196" width="120" height="8" fill="#c9a87a" opacity=".75"/>'
+        + '<path d="M156 158 q44 -6 88 0" stroke="#3a2414" stroke-width="2" fill="none" opacity=".5"/>'
+      ), '#5e2632');
+
+    ART.brownie = frame('bro',
+      plate(
+        '<rect x="150" y="160" width="100" height="56" rx="4" fill="#3a2014"/>'
+        + '<rect x="150" y="160" width="100" height="14" rx="4" fill="#4a2a1a"/>'
+        + '<path d="M164 174 q22 10 40 2 q16 -6 30 4" stroke="#5a3a22" stroke-width="2" fill="none" opacity=".8"/>'
+        + '<circle cx="192" cy="182" r="2" fill="#8a6a4a" opacity=".7"/>'
+        + '<circle cx="222" cy="196" r="2" fill="#8a6a4a" opacity=".7"/>'
+      ), '#4a2028');
+
+    ART.croissant = frame('cro',
+      plate(
+        '<path d="M112 224 q-6 -50 30 -82 q30 -26 58 -26 q28 0 58 26 q36 32 30 82 q-26 -34 -58 -44 q-18 -6 -30 -6 q-12 0 -30 6 q-32 10 -58 44 Z" fill="#d99a52"/>'
+        + '<path d="M136 198 q22 -34 64 -34 q42 0 64 34" stroke="#a8702a" stroke-width="3" fill="none" opacity=".7"/>'
+        + '<path d="M160 174 q20 -14 40 -14 q20 0 40 14" stroke="#a8702a" stroke-width="2" fill="none" opacity=".6"/>'
+      ), '#6a3a22');
+
+    ART.medovik = frame('med',
+      plate(
+        '<path d="M138 214 Q138 150 200 138 Q262 150 262 214 Z" fill="#e8c88a"/>'
+        + '<ellipse cx="200" cy="142" rx="62" ry="14" fill="#f0d8a0"/>'
+        + '<path d="M140 180 q60 -10 120 0 M140 196 q60 -10 120 0" stroke="#c9a05a" stroke-width="2" fill="none"/>'
+        + '<path d="M138 214 Q138 226 200 228 Q262 226 262 214" fill="#c9a87a"/>'
+      ), '#6a2a36');
+
+    ART.eclair = frame('ecl',
+      plate(
+        '<rect x="124" y="176" width="152" height="40" rx="20" fill="#d9a86a"/>'
+        + '<rect x="124" y="176" width="152" height="16" rx="8" fill="#4a2a1a"/>'
+        + '<path d="M148 184 q52 -6 104 0" stroke="#6a3a22" stroke-width="2" fill="none" opacity=".7"/>'
+      ), '#5e2632');
+
+    ART.tart = frame('tar',
+      plate(
+        '<ellipse cx="200" cy="204" rx="78" ry="34" fill="#c9a87a"/>'
+        + '<ellipse cx="200" cy="198" rx="70" ry="30" fill="#e8c84a"/>'
+        + '<ellipse cx="200" cy="196" rx="62" ry="26" fill="#f0d860"/>'
+        + '<g fill="#faf0d0">'
+        + '<circle cx="178" cy="188" r="9"/><circle cx="200" cy="182" r="10"/>'
+        + '<circle cx="222" cy="188" r="9"/><circle cx="190" cy="204" r="8"/>'
+        + '<circle cx="212" cy="204" r="8"/>'
+        + '</g>'
+      ), '#6a3a22');
+  })();
+
+  /* ================= DOM ================= */
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  var drinksGrid = $('#drinksGrid');
+  var dessertsGrid = $('#dessertsGrid');
+  var cartBtn = $('#cartBtn');
+  var cartCount = $('#cartCount');
+  var drawer = $('#cartDrawer');
+  var overlay = $('#overlay');
+  var cartItemsEl = $('#cartItems');
+  var cartEmptyEl = $('#cartEmpty');
+  var orderForm = $('#orderForm');
+  var cartSuccessEl = $('#cartSuccess');
+  var sumItemsEl = $('#sumItems');
+  var sumDeliveryEl = $('#sumDelivery');
+  var sumDiscountEl = $('#sumDiscount');
+  var sumTotalEl = $('#sumTotal');
+  var discountRow = $('#discountRow');
+  var promoInput = $('#promoInput');
+  var promoHint = $('#promoHint');
+  var addressField = $('#addressField');
+  var nameInput = $('#fName');
+  var phoneInput = $('#fPhone');
+  var addressInput = $('#fAddress');
+  var nav = $('#nav');
+  var navToggle = $('#navToggle');
+
+  var cart = {};
+  var fulfillment = 'delivery';
+  var activePromo = null;
+  var orderPlaced = false;
+
+  function money(n) { return new Intl.NumberFormat('ru-RU').format(n) + ' ₽'; }
+
+  /* ================= РЕНДЕР МЕНЮ ================= */
+  function cardHTML(p) {
+    return '<article class="card">'
+      + '<div class="card__media">' + ART[p.id] + '</div>'
+      + '<div class="card__content">'
+      +   '<div class="card__row">'
+      +     '<h3 class="card__name">' + p.name + '</h3>'
+      +     '<span class="card__dots" aria-hidden="true"></span>'
+      +     '<span class="card__price">' + money(p.price) + '</span>'
+      +   '</div>'
+      +   '<p class="card__desc">' + p.desc + '</p>'
+      +   '<button class="card__add" type="button" data-add="' + p.id + '">'
+      +     '<span>Добавить в корзину</span><span aria-hidden="true">+</span>'
+      +   '</button>'
+      + '</div>'
+      + '</article>';
+  }
+
+  function renderDrinks(filter) {
+    drinksGrid.innerHTML = DRINKS
+      .filter(function (d) { return filter === 'all' || d.cat === filter; })
+      .map(cardHTML).join('');
+  }
+  function renderDesserts() {
+    dessertsGrid.innerHTML = DESSERTS.map(cardHTML).join('');
+  }
+
+  $('#drinkChips').addEventListener('click', function (e) {
+    var chip = e.target.closest('.chip');
+    if (!chip) return;
+    $$('#drinkChips .chip').forEach(function (c) { c.classList.remove('is-active'); });
+    chip.classList.add('is-active');
+    renderDrinks(chip.dataset.filter);
+  });
+
+  /* ================= КОРЗИНА ================= */
+  function cartEntries() {
+    return Object.keys(cart).map(function (id) {
+      return Object.assign({}, BY_ID[id], { qty: cart[id] });
+    });
+  }
+
+  function addToCart(id) {
+    if (!BY_ID[id]) return;
+    if (orderPlaced) resetOrderState();
+    cart[id] = (cart[id] || 0) + 1;
+    syncCart();
+    pulseCart();
+    toast(BY_ID[id].name + ' — в корзине');
+  }
+
+  function setQty(id, qty) {
+    if (qty <= 0) delete cart[id];
+    else cart[id] = qty;
+    syncCart();
+  }
+
+  function itemHTML(p) {
+    var qty = cart[p.id];
+    return '<div class="ci">'
+      + '<div class="ci__thumb">' + ART[p.id] + '</div>'
+      + '<div class="ci__info">'
+      +   '<p class="ci__name">' + p.name + '</p>'
+      +   '<p class="ci__meta">' + money(p.price) + ' × ' + qty + ' = <strong>' + money(p.price * qty) + '</strong></p>'
+      + '</div>'
+      + '<div class="ci__qty">'
+      +   '<button type="button" data-dec="' + p.id + '" aria-label="Уменьшить">−</button>'
+      +   '<span>' + qty + '</span>'
+      +   '<button type="button" data-inc="' + p.id + '" aria-label="Увеличить">+</button>'
+      + '</div>'
+      + '<button class="ci__remove" type="button" data-remove="' + p.id + '" aria-label="Удалить">✕</button>'
+      + '</div>';
+  }
+
+  function syncCart() {
+    var entries = cartEntries();
+    var count = entries.reduce(function (s, i) { return s + i.qty; }, 0);
+    var isEmpty = entries.length === 0;
+
+    cartCount.textContent = count;
+    cartBtn.classList.toggle('has-items', count > 0);
+    cartItemsEl.innerHTML = entries.map(itemHTML).join('');
+
+    if (!orderPlaced) {
+      cartEmptyEl.hidden = !isEmpty;
+      cartItemsEl.hidden = isEmpty;
+      orderForm.hidden = isEmpty;
+      cartSuccessEl.hidden = true;
+    }
+    updateTotals();
+  }
+
+  function updateTotals() {
+    var entries = cartEntries();
+    var sub = entries.reduce(function (s, i) { return s + i.price * i.qty; }, 0);
+    var delivery = 0;
+    if (fulfillment === 'delivery' && sub > 0) {
+      delivery = sub >= FREE_FROM ? 0 : DELIVERY_FEE;
+    }
+    var discount = activePromo ? Math.round(sub * activePromo.rate) : 0;
+    var total = Math.max(0, sub + delivery - discount);
+
+    sumItemsEl.textContent = money(sub);
+    if (sub === 0) sumDeliveryEl.textContent = '—';
+    else if (fulfillment === 'pickup') sumDeliveryEl.textContent = 'самовывоз';
+    else sumDeliveryEl.textContent = delivery === 0 ? 'бесплатно' : money(delivery);
+
+    if (discount > 0) {
+      discountRow.hidden = false;
+      sumDiscountEl.textContent = '−' + money(discount);
+    } else {
+      discountRow.hidden = true;
+    }
+    sumTotalEl.textContent = money(total);
+    return { sub: sub, delivery: delivery, discount: discount, total: total };
+  }
+
+  /* ================= ОТКРЫТИЕ / ЗАКРЫТИЕ ================= */
+  function openCart() {
+    if (orderPlaced) { resetOrderState(); syncCart(); }
+    drawer.classList.add('is-open');
+    overlay.classList.add('is-open');
+    drawer.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('is-locked');
+  }
+  function closeCart() {
+    drawer.classList.remove('is-open');
+    overlay.classList.remove('is-open');
+    drawer.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('is-locked');
+  }
+  cartBtn.addEventListener('click', openCart);
+  $('#cartClose').addEventListener('click', closeCart);
+  overlay.addEventListener('click', closeCart);
+
+  $('#goMenu').addEventListener('click', function () {
+    closeCart();
+    var t = document.getElementById('drinks');
+    if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeCart();
+  });
+
+  /* ================= ДЕЛЕГИРОВАНИЕ ================= */
+  document.addEventListener('click', function (e) {
+    var add = e.target.closest('[data-add]');
+    if (add) { addToCart(add.dataset.add); return; }
+    var inc = e.target.closest('[data-inc]');
+    if (inc) { setQty(inc.dataset.inc, (cart[inc.dataset.inc] || 0) + 1); return; }
+    var dec = e.target.closest('[data-dec]');
+    if (dec) { setQty(dec.dataset.dec, (cart[dec.dataset.dec] || 0) - 1); return; }
+    var rem = e.target.closest('[data-remove]');
+    if (rem) { setQty(rem.dataset.remove, 0); return; }
+  });
+
+  /* ================= ДОСТАВКА / САМОВЫВОЗ ================= */
+  $('#fulfillment').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-fulfillment]');
+    if (!btn) return;
+    fulfillment = btn.dataset.fulfillment;
+    $$('#fulfillment .segmented__btn').forEach(function (b) {
+      b.classList.toggle('is-active', b === btn);
+    });
+    addressField.hidden = fulfillment === 'pickup';
+    updateTotals();
+  });
+
+  /* ================= ПРОМОКОД ================= */
+  function applyPromo() {
+    var code = promoInput.value.trim().toUpperCase();
+    if (!code) {
+      activePromo = null;
+      promoHint.textContent = 'Промокоды: BIRTHDAY10 (−10%), FIRSTCUP (−15%).';
+      promoHint.className = 'promo-hint';
+      updateTotals();
+      return;
+    }
+    if (PROMOS[code]) {
+      activePromo = { code: code, rate: PROMOS[code].rate };
+      promoHint.textContent = 'Промокод применён: ' + PROMOS[code].label + '.';
+      promoHint.className = 'promo-hint is-ok';
+    } else {
+      activePromo = null;
+      promoHint.textContent = 'Такого промокода нет. Проверьте написание.';
+      promoHint.className = 'promo-hint is-err';
+    }
+    updateTotals();
+  }
+  $('#promoApply').addEventListener('click', applyPromo);
+  promoInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); applyPromo(); }
+  });
+
+  /* ================= ТЕЛЕФОН ================= */
+  phoneInput.addEventListener('input', function () {
+    var d = phoneInput.value.replace(/\D/g, '');
+    if (!d) { phoneInput.value = ''; return; }
+    if (d[0] === '8') d = '7' + d.slice(1);
+    if (d[0] !== '7') d = '7' + d;
+    d = d.slice(0, 11);
+    var out = '+7';
+    if (d.length > 1) out += ' (' + d.slice(1, 4);
+    if (d.length >= 5) out += ') ' + d.slice(4, 7);
+    if (d.length >= 8) out += '-' + d.slice(7, 9);
+    if (d.length >= 10) out += '-' + d.slice(9, 11);
+    phoneInput.value = out;
+  });
+
+  /* ================= ВАЛИДАЦИЯ ================= */
+  function clearErrors() {
+    $$('.field__error').forEach(function (el) { el.textContent = ''; });
+    $$('.field input').forEach(function (el) { el.classList.remove('is-invalid'); });
+  }
+  function setError(field, msg) {
+    var errEl = document.querySelector('[data-error="' + field + '"]');
+    if (errEl) errEl.textContent = msg;
+    var map = { name: '#fName', phone: '#fPhone', address: '#fAddress' };
+    var input = document.querySelector(map[field]);
+    if (input) input.classList.add('is-invalid');
+  }
+  function validate() {
+    var ok = true;
+    if (nameInput.value.trim().length < 2) { setError('name', 'Пожалуйста, укажите имя'); ok = false; }
+    var d = phoneInput.value.replace(/\D/g, '');
+    if (d.length < 11) { setError('phone', 'Введите корректный номер'); ok = false; }
+    if (fulfillment === 'delivery' && addressInput.value.trim().length < 5) {
+      setError('address', 'Укажите улицу и дом'); ok = false;
+    }
+    return ok;
+  }
+
+  /* ================= ОФОРМЛЕНИЕ ================= */
+  function resetOrderState() {
+    orderPlaced = false;
+    cartSuccessEl.hidden = true;
+    cartSuccessEl.innerHTML = '';
+  }
+
+  orderForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    clearErrors();
+    if (cartEntries().length === 0) return;
+    if (!validate()) {
+      var inv = document.querySelector('.is-invalid');
+      if (inv) inv.focus();
+      return;
+    }
+
+    var totals = updateTotals();
+    var num = 'Ч89-' + Math.floor(1000 + Math.random() * 9000);
+    var method = fulfillment === 'delivery' ? 'Доставка' : 'Самовывоз';
+    var eta = fulfillment === 'delivery' ? '30–45 минут' : '15 минут';
+    var phoneValue = phoneInput.value;
+
+    cartSuccessEl.innerHTML =
+      '<span class="success-mark" aria-hidden="true">✓</span>'
+      + '<h3>Заказ оформлен</h3>'
+      + '<p>Номер заказа <strong>' + num + '</strong></p>'
+      + '<p>' + method + ' · ' + eta + ' · <strong>' + money(totals.total) + '</strong></p>'
+      + '<p class="promo-hint">Мы позвоним на номер ' + phoneValue + ' для подтверждения. Оплата при получении.</p>'
+      + '<button class="btn btn--primary" type="button" id="successClose">Вернуться в меню</button>';
+
+    orderPlaced = true;
+    cartEmptyEl.hidden = true;
+    cartItemsEl.hidden = true;
+    orderForm.hidden = true;
+    cartSuccessEl.hidden = false;
+
+    Object.keys(cart).forEach(function (k) { delete cart[k]; });
+    activePromo = null;
+    promoInput.value = '';
+    promoHint.textContent = 'Промокоды: BIRTHDAY10 (−10%), FIRSTCUP (−15%).';
+    promoHint.className = 'promo-hint';
+    cartCount.textContent = '0';
+    cartBtn.classList.remove('has-items');
+
+    var closeBtn = document.getElementById('successClose');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function () {
+        resetOrderState();
+        syncCart();
+        closeCart();
+        var t = document.getElementById('drinks');
+        if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+  });
+
+  /* ================= ТОСТ ================= */
+  var toastTimer = null;
+  function toast(msg) {
+    var el = document.getElementById('toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'toast';
+      el.className = 'toast';
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('is-visible'); }, 2200);
+  }
+  function pulseCart() {
+    cartBtn.classList.add('is-pulse');
+    setTimeout(function () { cartBtn.classList.remove('is-pulse'); }, 500);
+  }
+
+  /* ================= МОБИЛЬНОЕ МЕНЮ ================= */
+  navToggle.addEventListener('click', function () {
+    var opened = nav.classList.toggle('is-open');
+    navToggle.setAttribute('aria-expanded', opened ? 'true' : 'false');
+  });
+  $$('.nav a').forEach(function (link) {
+    link.addEventListener('click', function () { nav.classList.remove('is-open'); });
+  });
+
+  /* ================= СТАРТ ================= */
+  renderDrinks('all');
+  renderDesserts();
+  syncCart();
+})();
+</script>
+</body>
+</html>
